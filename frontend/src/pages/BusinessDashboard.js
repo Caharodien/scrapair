@@ -11,7 +11,6 @@ const BusinessDashboard = () => {
   const { user, isAuthenticated, loading: authLoading } = useUser();
   const [tabValue, setTabValue] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [myMaterials, setMyMaterials] = useState([]);
   const [allMaterials, setAllMaterials] = useState([]);
   const [loadingMaterials, setLoadingMaterials] = useState(false);
   const [error, setError] = useState('');
@@ -28,14 +27,13 @@ const BusinessDashboard = () => {
     if (tabValue === 1 && allMaterials.length === 0) {
       fetchAllMaterials();
     }
-  }, [tabValue]);
+  }, [tabValue, allMaterials.length]);
 
   const handlePostMaterial = async (materialData) => {
     setLoading(true);
     setError('');
     try {
       const response = await materialAPI.postMaterial(materialData);
-      // Refresh myMaterials list
       await fetchAllMaterials();
       alert('Material posted successfully!');
       return response;
